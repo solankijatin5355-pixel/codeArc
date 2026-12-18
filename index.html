@@ -205,6 +205,36 @@ section {
     line-height: 1.6;
 }
 
+/* CATEGORY PHOTO UPLOAD */
+.memory-photos {
+    padding: 15px;
+}
+
+.memory-photos input {
+    width: 100%;
+    color: white;
+    margin-top: 10px;
+}
+
+.memory-photos button {
+    margin-top: 8px;
+}
+
+.memory-preview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.memory-preview img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 2px solid #f5ca83;
+}
+
 /* PHOTO GALLERY */
 .gallery {
     background: #201d43;
@@ -417,51 +447,87 @@ footer {
     </div>
 </section>
 
+
 <!-- MEMORIES -->
 <section class="memories" id="memories">
 
-    <h2 class="section-title">Our Special Memories</h2>
+<h2 class="section-title">Our Special Memories ✨</h2>
 
-    <p class="subtitle">
-        Little moments, unforgettable happiness.
-    </p>
+<p class="subtitle">
+Every moment deserves to be remembered.
+Upload photos of your favourite memories!
+</p>
 
-    <div class="cards">
+<div class="cards">
 
-        <div class="card">
-            <div class="emoji">📖</div>
-            <div class="card-content">
-                <h3>Classroom Memories</h3>
-                <p>Those lectures, funny jokes and endless conversations.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="emoji">🎓</div>
-            <div class="card-content">
-                <h3>College Life</h3>
-                <p>The place where our dreams and friendships grew.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="emoji">🎉</div>
-            <div class="card-content">
-                <h3>Fun Moments</h3>
-                <p>Celebrations and adventures that made us smile.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="emoji">🤝</div>
-            <div class="card-content">
-                <h3>Forever Friends</h3>
-                <p>Friends who turned ordinary days into extraordinary memories.</p>
-            </div>
-        </div>
-
+<div class="card">
+    <div class="emoji">📚</div>
+    <div class="card-content">
+        <h3>Classroom Memories</h3>
+        <p>Our lectures, friends and funny classroom moments.</p>
     </div>
+    <div class="memory-photos">
+        <input type="file" accept="image/*" multiple
+        onchange="addMemoryPhotos(this,'classroomPhotos')">
+        <div class="memory-preview" id="classroomPhotos"></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="emoji">🎉</div>
+    <div class="card-content">
+        <h3>College Functions</h3>
+        <p>Annual functions, celebrations and college events.</p>
+    </div>
+    <div class="memory-photos">
+        <input type="file" accept="image/*" multiple
+        onchange="addMemoryPhotos(this,'functionPhotos')">
+        <div class="memory-preview" id="functionPhotos"></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="emoji">🎓</div>
+    <div class="card-content">
+        <h3>Farewell Party</h3>
+        <p>Our beautiful farewell and unforgettable moments.</p>
+    </div>
+    <div class="memory-photos">
+        <input type="file" accept="image/*" multiple
+        onchange="addMemoryPhotos(this,'farewellPhotos')">
+        <div class="memory-preview" id="farewellPhotos"></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="emoji">🎂</div>
+    <div class="card-content">
+        <h3>Birthday Celebrations</h3>
+        <p>Birthday surprises, cakes and happy moments.</p>
+    </div>
+    <div class="memory-photos">
+        <input type="file" accept="image/*" multiple
+        onchange="addMemoryPhotos(this,'birthdayPhotos')">
+        <div class="memory-preview" id="birthdayPhotos"></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="emoji">🤝</div>
+    <div class="card-content">
+        <h3>Friends Group Photos</h3>
+        <p>Our friendship and beautiful group photographs.</p>
+    </div>
+    <div class="memory-photos">
+        <input type="file" accept="image/*" multiple
+        onchange="addMemoryPhotos(this,'groupPhotos')">
+        <div class="memory-preview" id="groupPhotos"></div>
+    </div>
+</div>
+
+</div>
 </section>
+
 
 <!-- GALLERY -->
 <section class="gallery" id="gallery">
@@ -566,6 +632,43 @@ photoInput.addEventListener("change", function() {
     });
 
 });
+
+// CATEGORY WISE MEMORY PHOTO UPLOAD
+
+function addMemoryPhotos(input, containerId) {
+
+    const container = document.getElementById(containerId);
+
+    Array.from(input.files).forEach(file => {
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select an image file.");
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Image must be smaller than 5 MB.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            const img = document.createElement("img");
+
+            img.src = e.target.result;
+            img.alt = "Batch memory photo";
+
+            container.appendChild(img);
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+    input.value = "";
+}
 
 // FRIEND MESSAGES
 function addMessage() {
