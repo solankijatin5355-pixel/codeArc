@@ -235,6 +235,27 @@ section {
     border: 2px solid #f5ca83;
 }
 
+<!-- ADD YOUR JOURNEY -->
+<div class="message-box" style="margin:40px auto; max-width:750px;">
+
+    <h2 style="color:#ffdc9c; text-align:center; margin-bottom:20px;">
+        ✨ Share Your Magical Journey
+    </h2>
+
+    <input type="text" id="journeyTitle"
+    placeholder="Enter your journey title">
+
+    <textarea id="journeyStory"
+    placeholder="Write your college journey, experiences and memories..."></textarea>
+
+    <button onclick="addJourney()">
+        Add My Journey ❤️
+    </button>
+
+    <div id="newJourneys" style="margin-top:25px;"></div>
+
+</div>
+
 /* PHOTO GALLERY */
 .gallery {
     background: #201d43;
@@ -548,6 +569,38 @@ Upload photos of your favourite memories!
     </div>
 
 </section>
+
+// ADD NEW JOURNEY
+
+function addJourney() {
+
+    const title = document.getElementById("journeyTitle").value.trim();
+    const story = document.getElementById("journeyStory").value.trim();
+
+    if (!title || !story) {
+        alert("Please enter your journey title and story!");
+        return;
+    }
+
+    const card = document.createElement("div");
+    card.className = "event";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "✨ " + title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = story;
+
+    card.appendChild(heading);
+    card.appendChild(paragraph);
+
+    document.getElementById("newJourneys").prepend(card);
+
+    document.getElementById("journeyTitle").value = "";
+    document.getElementById("journeyStory").value = "";
+
+    alert("Your journey has been added successfully! ❤️");
+}
 
 <!-- FRIEND MESSAGES -->
 <section class="wall" id="wall">
